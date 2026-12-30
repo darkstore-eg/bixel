@@ -175,6 +175,10 @@ h1 .en{color:var(--gold);font-size:.5em;letter-spacing:.06em;display:block;margi
 .download-facts span{display:inline-flex;align-items:center;gap:.4rem}
 .download-facts span::before{content:"";width:5px;height:5px;border-radius:1px;background:var(--gold)}
 .download-direct{margin:.55rem 0 0;font-size:.96rem;font-weight:700;color:#f8e3ab}
+.download-light{margin:.8rem 0 0;font-size:.97rem;font-weight:800;color:#fbeec4}
+.download-alt{margin:.85rem 0 0;font-size:.82rem;color:#b7aa96;line-height:1.7}
+.download-alt a{color:#e2cfa9;text-decoration:underline;text-underline-offset:3px}
+.download-alt a:hover{color:var(--gold-hi)}
 .note{
   margin:1.1rem 0 0;padding:.95rem 1.05rem;border-radius:12px;
   border:1px solid #4a3618;border-inline-start:3px solid var(--gold);
