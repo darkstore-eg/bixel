@@ -66,17 +66,17 @@
         <div class="download">
           <p class="download-label">تنزيل مباشر</p>
           <div class="download-actions">
-            <a class="btn btn--download" href="https://github.com/darkstore-eg/sakinah/releases/download/apk-run-29/app-arm64-v8a-release.apk" rel="noopener">
+            <a class="btn btn--download" id="dl-light" href="https://github.com/darkstore-eg/sakinah/releases/download/apk-run-34/Sakina-1.1.0.apk" rel="noopener">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 0 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
               نزّل سكينة (APK)
             </a>
           </div>
           <p class="download-sign">لو عندك نسخة قديمة من قبل ٣١ ديسمبر، امسحها مرة واحدة قبل التنزيل. بعد كده التحديثات بتمشي عادي.</p>
-          <p class="download-light">النسخة الخفيفة ٦٢ ميجا · أسرع في التنزيل</p>
+          <p class="download-light" id="dl-light-note">النسخة الخفيفة ٦٤ ميجا · أسرع في التنزيل، لأجهزة ٦٤ بت</p>
           <p class="download-facts">
-            <span>الإصدار 1.1.0</span>
+            <span id="dl-version">الإصدار 1.1.0</span>
             <span>أندرويد</span>
-            <span>آخر تحديث: 31 ديسمبر 2026</span>
+            <span id="dl-date">آخر تحديث: 31 ديسمبر 2026</span>
           </p>
           <p class="download-direct">مش على جوجل بلاي لسه — التنزيل من هنا مباشرة.</p>
 
@@ -89,7 +89,7 @@
               <li>ارجع للملف واضغط تثبيت.</li>
             </ol>
           </div>
-          <p class="download-alt">موبايلك قديم أو التطبيق رفض يتثبّت؟ <a href="https://github.com/darkstore-eg/sakinah/releases/download/apk-run-29/app-release.apk" rel="noopener">نزّل النسخة الكاملة (٩٩ ميجا)</a>.</p>
+          <p class="download-alt">موبايلك ٣٢ بت (زي Vivo Y33A) أو التطبيق رفض يتثبّت؟ <a id="dl-full" href="https://github.com/darkstore-eg/sakinah/releases/download/apk-run-34/Sakina-1.1.0-universal.apk" rel="noopener">نزّل النسخة الكاملة (<span id="dl-full-size">١٠٢</span> ميجا)</a> — دي بتركب على أي تليفون.</p>
         </div>
       </div>
 
@@ -192,5 +192,54 @@
     <p class="copyright">© 2026 بكسل Bixel</p>
   </div>
 </footer>
+
+<script>
+// The two download links follow the release the app itself updates from:
+// updates/latest.json is rewritten by the build in the same run that publishes
+// the APKs, so this page cannot point at a build that does not exist and cannot
+// go stale. The hrefs above are the current release, so the page still works
+// with no JavaScript and no network to raw.githubusercontent.
+(function () {
+  var MANIFEST = 'https://raw.githubusercontent.com/darkstore-eg/sakinah/main/updates/latest.json';
+  var light = document.getElementById('dl-light');
+  var lightNote = document.getElementById('dl-light-note');
+  var full = document.getElementById('dl-full');
+  var fullSize = document.getElementById('dl-full-size');
+  var version = document.getElementById('dl-version');
+  var date = document.getElementById('dl-date');
+  var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
+    'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  function mib(bytes) {
+    if (!bytes || bytes < 0) return null;
+    return Math.round(bytes / (1024 * 1024));
+  }
+
+  fetch(MANIFEST, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('manifest ' + r.status); return r.json(); })
+    .then(function (m) {
+      if (!m) return;
+      var byAbi = m.download_by_abi || {};
+      var arm64 = byAbi['arm64-v8a'];
+      if (arm64 && arm64.url) {
+        light.href = arm64.url;
+        var lightMib = mib(arm64.size_bytes);
+        if (lightMib) lightNote.textContent = 'النسخة الخفيفة ' + lightMib + ' ميجا · أسرع في التنزيل، لأجهزة ٦٤ بت';
+      }
+      if (m.download_url) full.href = m.download_url;
+      var fullMib = mib(m.download_size_bytes);
+      if (fullMib) fullSize.textContent = fullMib;
+      if (m.latest_version) version.textContent = 'الإصدار ' + m.latest_version;
+      if (m.release_date) {
+        var parts = String(m.release_date).split('-');
+        if (parts.length === 3) {
+          var month = MONTHS[parseInt(parts[1], 10) - 1];
+          if (month) date.textContent = 'آخر تحديث: ' + parseInt(parts[2], 10) + ' ' + month + ' ' + parts[0];
+        }
+      }
+    })
+    .catch(function () { /* the static links above are the current release */ });
+})();
+</script>
 </body>
 </html>
