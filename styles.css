@@ -176,6 +176,7 @@ h1 .en{color:var(--gold);font-size:.5em;letter-spacing:.06em;display:block;margi
 .download-facts span::before{content:"";width:5px;height:5px;border-radius:1px;background:var(--gold)}
 .download-direct{margin:.55rem 0 0;font-size:.96rem;font-weight:700;color:#f8e3ab}
 .download-light{margin:.8rem 0 0;font-size:.97rem;font-weight:800;color:#fbeec4}
+.download-sign{margin:.75rem 0 0;font-size:.85rem;font-weight:600;color:#e2cfa9}
 .download-alt{margin:.85rem 0 0;font-size:.82rem;color:#b7aa96;line-height:1.7}
 .download-alt a{color:#e2cfa9;text-decoration:underline;text-underline-offset:3px}
 .download-alt a:hover{color:var(--gold-hi)}
